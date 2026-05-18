@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chính Sách Bảo Mật — PalShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #08090f;
+      --bg-card: #0e1018;
+      --bg-elevated: #13151f;
+      --border: rgba(212, 175, 83, 0.15);
+      --border-bright: rgba(212, 175, 83, 0.35);
+      --gold: #d4af53;
+      --gold-light: #e8c96a;
+      --gold-dim: rgba(212, 175, 83, 0.6);
+      --text: #e8e3d8;
+      --text-muted: #8b8680;
+      --text-soft: #b5b0a8;
+      --accent: #c9a94a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: relative;
+      padding: 80px 40px 72px;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(212, 175, 83, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .header-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.1s forwards;
+    }
+
+    .header-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 8vw, 88px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--text);
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .header-logo span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .header-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-soft);
+      margin-top: 14px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.35s forwards;
+    }
+
+    .header-meta {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+
+    .header-meta-item {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .header-meta-item strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-soft);
+      margin-bottom: 2px;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--border-bright);
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 9, 15, 0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      opacity: 0;
+      animation: fadeIn 0.6s ease 0.8s forwards;
+    }
+
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      display: block;
+      padding: 18px 20px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 72px 40px 120px;
+    }
+
+    /* ─── INTRO BLOCK ─── */
+    .intro {
+      padding: 48px 0 64px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 64px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 1s forwards;
+    }
+
+    .intro-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 2.8vw, 26px);
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--text-soft);
+      max-width: 720px;
+    }
+
+    .intro-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ─── SECTION ─── */
+    .section {
+      margin-bottom: 56px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-number {
+      flex-shrink: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--gold-dim);
+      padding-top: 8px;
+      width: 28px;
+      text-align: right;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .section-body {
+      padding-left: 52px;
+    }
+
+    .section-body p {
+      font-size: 15px;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+      line-height: 1.85;
+    }
+
+    .section-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ─── CARD GRID ─── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 24px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .card:hover {
+      border-color: var(--border-bright);
+      background: var(--bg-elevated);
+    }
+
+    .card-icon {
+      font-size: 22px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ─── LIST ─── */
+    .policy-list {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    .policy-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14.5px;
+      color: var(--text-soft);
+      line-height: 1.7;
+    }
+
+    .policy-list li:last-child {
+      border-bottom: none;
+    }
+
+    .policy-list li::before {
+      content: '—';
+      color: var(--gold-dim);
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ─── HIGHLIGHT BOX ─── */
+    .highlight-box {
+      background: var(--bg-elevated);
+      border-left: 2px solid var(--gold);
+      padding: 20px 24px;
+      margin-top: 24px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .highlight-box p {
+      font-size: 14px !important;
+      color: var(--text-soft) !important;
+      margin: 0 !important;
+    }
+
+    .highlight-box p + p {
+      margin-top: 10px !important;
+    }
+
+    /* ─── TABLE ─── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      font-size: 14px;
+    }
+
+    .data-table th {
+      text-align: left;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-bright);
+    }
+
+    .data-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-soft);
+      line-height: 1.6;
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tr:hover td {
+      background: rgba(212, 175, 83, 0.03);
+    }
+
+    .data-table td:first-child {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* ─── CONTACT BLOCK ─── */
+    .contact-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      border-radius: 4px;
+      padding: 40px;
+      margin-top: 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-block::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .contact-block .contact-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 12px;
+    }
+
+    .contact-block .contact-email {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-bright);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .contact-block .contact-email:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .contact-block .contact-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+
+    /* ─── DIVIDER ─── */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 56px 0 64px;
+      padding-left: 52px;
+    }
+
+    .ornament-divider::before, .ornament-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .ornament-divider span {
+      color: var(--gold);
+      font-size: 18px;
+      font-family: 'Cormorant Garamond', serif;
+      opacity: 0.5;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .footer-logo span { color: var(--gold); font-style: italic; }
+
+    .footer-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      header { padding: 56px 24px 56px; }
+      nav { padding: 0 16px; }
+      main { padding: 48px 24px 80px; }
+      .section-body { padding-left: 0; }
+      .section-number { display: none; }
+      .header-meta { flex-direction: column; gap: 16px; }
+      .header-divider { width: 40px; height: 1px; }
+      .contact-block { padding: 28px 20px; }
+      .data-table { font-size: 13px; }
+      .data-table th, .data-table td { padding: 10px 12px; }
+      .card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <p class="header-eyebrow">Chính Sách Bảo Mật</p>
+    <h1 class="header-logo">Pal<span>Shop</span></h1>
+    <p class="header-subtitle">Ứng dụng quản lý bán hàng & kế toán</p>
+    <div class="header-meta">
+      <div class="header-meta-item">
+        <strong>Ngày hiệu lực</strong>
+        01 tháng 01, 2025
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-meta-item">
+        <strong>Cập nhật lần cuối</strong>
+        18 tháng 05, 2026
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-meta-item">
+        <strong>Phiên bản</strong>
+        2.0
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-link" href="#intro">Giới thiệu</a>
+      <a class="nav-link" href="#thu-thap">Thu thập</a>
+      <a class="nav-link" href="#su-dung">Sử dụng</a>
+      <a class="nav-link" href="#chia-se">Chia sẻ</a>
+      <a class="nav-link" href="#bao-mat">Bảo mật</a>
+      <a class="nav-link" href="#quyen">Quyền hạn</a>
+      <a class="nav-link" href="#tre-em">Trẻ em</a>
+      <a class="nav-link" href="#lien-he">Liên hệ</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- INTRO -->
+    <div class="intro" id="intro">
+      <p class="intro-text">
+        <strong>PalShop</strong> cam kết bảo vệ quyền riêng tư của bạn. Chính sách này mô tả cách chúng tôi thu thập, sử dụng và bảo vệ thông tin cá nhân khi bạn sử dụng ứng dụng quản lý bán hàng và kế toán của mình. Bằng việc sử dụng PalShop, bạn đồng ý với các điều khoản được nêu trong tài liệu này.
+      </p>
+    </div>
+
+    <!-- SECTION 1: THU THẬP THÔNG TIN -->
+    <section class="section" id="thu-thap">
+      <div class="section-header">
+        <span class="section-number">01</span>
+        <h2 class="section-title">Thông Tin Chúng Tôi Thu Thập</h2>
+      </div>
+      <div class="section-body">
+        <p>PalShop thu thập các loại thông tin sau đây để cung cấp và cải thiện dịch vụ của mình:</p>
+
+        <div class="card-grid">
+          <div class="card">
+            <span class="card-icon">👤</span>
+            <div class="card-title">Thông tin tài khoản</div>
+            <div class="card-desc">Tên, địa chỉ email, số điện thoại khi đăng ký và đăng nhập vào ứng dụng.</div>
+          </div>
+          <div class="card">
+            <span class="card-icon">🏢</span>
+            <div class="card-title">Dữ liệu kinh doanh</div>
+            <div class="card-desc">Thông tin sản phẩm, hóa đơn, khách hàng, nhà cung cấp và giao dịch bán hàng.</div>
+          </div>
+          <div class="card">
+            <span class="card-icon">📱</span>
+            <div class="card-title">Dữ liệu thiết bị</div>
+            <div class="card-desc">ID thiết bị, hệ điều hành, phiên bản ứng dụng và thông tin kết nối mạng.</div>
+          </div>
+          <div class="card">
+            <span class="card-icon">📊</span>
+            <div class="card-title">Dữ liệu sử dụng</div>
+            <div class="card-desc">Nhật ký truy cập, các tính năng được sử dụng và dữ liệu hiệu suất ứng dụng.</div>
+          </div>
+        </div>
+
+        <div class="highlight-box" style="margin-top:32px;">
+          <p><strong style="color:var(--gold)">Lưu ý quan trọng:</strong> Chúng tôi không thu thập dữ liệu tài chính nhạy cảm như số thẻ tín dụng hoặc thông tin ngân hàng cá nhân của bạn. Mọi thông tin thanh toán được xử lý qua các cổng thanh toán bên thứ ba được chứng nhận bảo mật.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider"><span>✦</span></div>
+
+    <!-- SECTION 2: SỬ DỤNG THÔNG TIN -->
+    <section class="section" id="su-dung">
+      <div class="section-header">
+        <span class="section-number">02</span>
+        <h2 class="section-title">Cách Chúng Tôi Sử Dụng Thông Tin</h2>
+      </div>
+      <div class="section-body">
+        <p>Thông tin được thu thập phục vụ cho các mục đích sau:</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Mục đích</th>
+              <th>Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cung cấp dịch vụ</td>
+              <td>Vận hành và duy trì các tính năng của ứng dụng, bao gồm quản lý hóa đơn, bán lẻ, dự án và sản phẩm.</td>
+            </tr>
+            <tr>
+              <td>Xác thực & bảo mật</td>
+              <td>Xác minh danh tính người dùng, quản lý phiên đăng nhập và bảo vệ tài khoản khỏi truy cập trái phép.</td>
+            </tr>
+            <tr>
+              <td>Đồng bộ dữ liệu</td>
+              <td>Sao lưu và đồng bộ dữ liệu kinh doanh của bạn trên các thiết bị một cách an toàn.</td>
+            </tr>
+            <tr>
+              <td>Hỗ trợ khách hàng</td>
+              <td>Giải quyết các yêu cầu hỗ trợ, báo lỗi và cải thiện trải nghiệm người dùng.</td>
+            </tr>
+            <tr>
+              <td>Cải thiện ứng dụng</td>
+              <td>Phân tích dữ liệu sử dụng ẩn danh để phát triển tính năng và nâng cao hiệu suất.</td>
+            </tr>
+            <tr>
+              <td>Thông báo dịch vụ</td>
+              <td>Gửi thông báo về cập nhật, bảo trì hệ thống và các thay đổi chính sách quan trọng.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="ornament-divider"><span>✦</span></div>
+
+    <!-- SECTION 3: CHIA SẺ THÔNG TIN -->
+    <section class="section" id="chia-se">
+      <div class="section-header">
+        <span class="section-number">03</span>
+        <h2 class="section-title">Chia Sẻ Thông Tin</h2>
+      </div>
+      <div class="section-body">
+        <p>PalShop <strong>không bán, cho thuê hoặc tiết lộ</strong> thông tin cá nhân của bạn cho bên thứ ba vì mục đích thương mại. Chúng tôi chỉ chia sẻ thông tin trong các trường hợp sau:</p>
+
+        <ul class="policy-list">
+          <li>
+            <strong>Nhà cung cấp dịch vụ kỹ thuật:</strong> Các đối tác vận hành hạ tầng máy chủ, dịch vụ đám mây và hỗ trợ kỹ thuật ứng dụng. Tất cả đối tác đều ký kết hợp đồng bảo mật dữ liệu nghiêm ngặt.
+          </li>
+          <li>
+            <strong>Yêu cầu pháp lý:</strong> Khi được yêu cầu bởi cơ quan pháp luật có thẩm quyền theo quy định của pháp luật Việt Nam, hoặc để bảo vệ quyền lợi hợp pháp của công ty.
+          </li>
+          <li>
+            <strong>Chuyển nhượng doanh nghiệp:</strong> Trong trường hợp sáp nhập, mua lại hoặc bán tài sản, người dùng sẽ được thông báo trước khi thông tin được chuyển giao.
+          </li>
+          <li>
+            <strong>Với sự đồng ý của bạn:</strong> Trong các tình huống đặc biệt khác, chúng tôi sẽ luôn xin phép rõ ràng trước khi chia sẻ thông tin của bạn.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="ornament-divider"><span>✦</span></div>
+
+    <!-- SECTION 4: BẢO MẬT -->
+    <section class="section" id="bao-mat">
+      <div class="section-header">
+        <span class="section-number">04</span>
+        <h2 class="section-title">Bảo Mật Dữ Liệu</h2>
+      </div>
+      <div class="section-body">
+        <p>Chúng tôi áp dụng các biện pháp bảo mật kỹ thuật và tổ chức theo tiêu chuẩn công nghiệp để bảo vệ thông tin của bạn:</p>
+
+        <div class="card-grid">
+          <div class="card">
+            <span class="card-icon">🔐</span>
+            <div class="card-title">Mã hóa truyền dữ liệu</div>
+            <div class="card-desc">Toàn bộ dữ liệu được truyền qua giao thức HTTPS/TLS 1.3 được mã hóa.</div>
+          </div>
+          <div class="card">
+            <span class="card-icon">🛡️</span>
+            <div class="card-title">Xác thực bảo mật</div>
+            <div class="card-desc">Hệ thống xác thực JWT với cơ chế làm mới token tự động và quản lý phiên an toàn.</div>
+          </div>
+          <div class="card">
+            <span class="card-icon">🔒</span>
+            <div class="card-title">Lưu trữ an toàn</div>
+            <div class="card-desc">Dữ liệu nhạy cảm được mã hóa khi lưu trữ trên máy chủ và thiết bị người dùng.</div>
+          </div>
+          <div class="card">
+            <span class="card-icon">🔍</span>
+            <div class="card-title">Kiểm soát truy cập</div>
+            <div class="card-desc">Phân quyền truy cập nghiêm ngặt, nhân viên chỉ có thể truy cập dữ liệu khi cần thiết.</div>
+          </div>
+        </div>
+
+        <div class="highlight-box">
+          <p>Mặc dù chúng tôi nỗ lực tối đa để bảo vệ dữ liệu, không có phương thức truyền tải hay lưu trữ nào là hoàn toàn an toàn 100%. Nếu phát hiện vi phạm bảo mật ảnh hưởng đến dữ liệu của bạn, chúng tôi cam kết thông báo trong vòng <strong style="color:var(--gold)">72 giờ</strong> theo quy định pháp luật.</p>
+        </div>
+
+        <p style="margin-top: 24px;"><strong>Thời gian lưu trữ:</strong> Dữ liệu tài khoản và kinh doanh được lưu trữ trong suốt thời gian tài khoản còn hoạt động. Sau khi xóa tài khoản, dữ liệu sẽ được xóa vĩnh viễn trong vòng 30 ngày, ngoại trừ các dữ liệu phải lưu trữ theo yêu cầu pháp lý.</p>
+      </div>
+    </section>
+
+    <div class="ornament-divider"><span>✦</span></div>
+
+    <!-- SECTION 5: QUYỀN NGƯỜI DÙNG -->
+    <section class="section" id="quyen">
+      <div class="section-header">
+        <span class="section-number">05</span>
+        <h2 class="section-title">Quyền Của Bạn</h2>
+      </div>
+      <div class="section-body">
+        <p>Bạn có đầy đủ quyền kiểm soát đối với dữ liệu cá nhân của mình:</p>
+
+        <ul class="policy-list">
+          <li>
+            <strong>Quyền truy cập:</strong> Yêu cầu xem bản sao của tất cả dữ liệu cá nhân mà chúng tôi lưu trữ về bạn.
+          </li>
+          <li>
+            <strong>Quyền chỉnh sửa:</strong> Cập nhật hoặc sửa chữa thông tin cá nhân không chính xác thông qua cài đặt ứng dụng hoặc liên hệ hỗ trợ.
+          </li>
+          <li>
+            <strong>Quyền xóa:</strong> Yêu cầu xóa tài khoản và toàn bộ dữ liệu cá nhân, trừ khi pháp luật yêu cầu lưu trữ.
+          </li>
+          <li>
+            <strong>Quyền xuất dữ liệu:</strong> Nhận bản sao dữ liệu kinh doanh của bạn dưới định dạng có thể đọc được để chuyển sang dịch vụ khác.
+          </li>
+          <li>
+            <strong>Quyền phản đối:</strong> Từ chối một số hoạt động xử lý dữ liệu nhất định, bao gồm việc nhận thông báo marketing.
+          </li>
+          <li>
+            <strong>Quyền thu hồi đồng ý:</strong> Rút lại sự cho phép đã cấp bất kỳ lúc nào mà không ảnh hưởng đến tính hợp pháp của việc xử lý trước đó.
+          </li>
+        </ul>
+
+        <p style="margin-top:24px;">Để thực hiện bất kỳ quyền nào nêu trên, vui lòng liên hệ với chúng tôi qua địa chỉ email được cung cấp trong phần <a href="#lien-he" style="color:var(--gold); text-decoration:none; border-bottom: 1px solid rgba(212,175,83,0.3);">Liên hệ</a>. Chúng tôi sẽ phản hồi trong vòng 15 ngày làm việc.</p>
+      </div>
+    </section>
+
+    <div class="ornament-divider"><span>✦</span></div>
+
+    <!-- SECTION 6: QUYỀN RIÊNG TƯ TRẺ EM -->
+    <section class="section" id="tre-em">
+      <div class="section-header">
+        <span class="section-number">06</span>
+        <h2 class="section-title">Quyền Riêng Tư Của Trẻ Em</h2>
+      </div>
+      <div class="section-body">
+        <p>PalShop là ứng dụng được thiết kế dành riêng cho mục đích kinh doanh và quản lý bán hàng chuyên nghiệp. Ứng dụng không hướng đến đối tượng trẻ em dưới 13 tuổi và chúng tôi không cố ý thu thập thông tin cá nhân từ trẻ em.</p>
+        <p>Nếu bạn là phụ huynh hoặc người giám hộ và phát hiện con em mình đã cung cấp thông tin cá nhân cho chúng tôi, vui lòng liên hệ ngay để chúng tôi xóa thông tin đó khỏi hệ thống.</p>
+      </div>
+    </section>
+
+    <div class="ornament-divider"><span>✦</span></div>
+
+    <!-- SECTION 7: THAY ĐỔI CHÍNH SÁCH -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">07</span>
+        <h2 class="section-title">Thay Đổi Chính Sách</h2>
+      </div>
+      <div class="section-body">
+        <p>Chúng tôi có thể cập nhật Chính sách Bảo mật này theo thời gian để phản ánh các thay đổi trong thực tiễn hoạt động, yêu cầu pháp lý hoặc cải tiến dịch vụ. Khi có thay đổi đáng kể, chúng tôi sẽ:</p>
+        <ul class="policy-list">
+          <li>Thông báo qua email đến địa chỉ đăng ký tài khoản của bạn.</li>
+          <li>Hiển thị thông báo nổi bật trong ứng dụng trước khi thay đổi có hiệu lực.</li>
+          <li>Cập nhật ngày "Cập nhật lần cuối" ở đầu trang này.</li>
+        </ul>
+        <p style="margin-top:16px;">Việc tiếp tục sử dụng PalShop sau khi thay đổi chính sách có hiệu lực đồng nghĩa với việc bạn chấp nhận các điều khoản mới.</p>
+      </div>
+    </section>
+
+    <div class="ornament-divider"><span>✦</span></div>
+
+    <!-- SECTION 8: LIÊN HỆ -->
+    <section class="section" id="lien-he">
+      <div class="section-header">
+        <span class="section-number">08</span>
+        <h2 class="section-title">Liên Hệ Với Chúng Tôi</h2>
+      </div>
+      <div class="section-body">
+        <p>Nếu bạn có bất kỳ câu hỏi, lo ngại hoặc yêu cầu nào liên quan đến chính sách bảo mật hoặc việc xử lý dữ liệu cá nhân của bạn, đội ngũ của chúng tôi luôn sẵn sàng hỗ trợ:</p>
+
+        <div class="contact-block">
+          <p class="contact-label">Địa chỉ liên hệ</p>
+          <a class="contact-email" href="mailto:evnictmobile@gmail.com">dieppv.work@gmail.com</a>
+          <p class="contact-note">Thời gian phản hồi: 1–3 ngày làm việc · Thứ Hai đến Thứ Sáu, 8:00 – 17:30</p>
+        </div>
+
+        <div class="highlight-box" style="margin-top:24px;">
+          <p>Chính sách này được soạn thảo và áp dụng theo quy định của <strong style="color:var(--text)">Pháp luật Việt Nam</strong>, bao gồm Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân. Mọi tranh chấp phát sinh sẽ được giải quyết theo thẩm quyền của tòa án Việt Nam.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Pal<span>Shop</span></div>
+    <p class="footer-text">© 2025 PalShop. Bản quyền thuộc về PalCorp. · Chính sách Bảo mật</p>
+  </footer>
+
+  <script>
+    // Intersection Observer for scroll animations
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    sections.forEach(section => observer.observe(section));
+
+    // Active nav link highlight on scroll
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sectionEls = document.querySelectorAll('section[id], div[id]');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.style.color = '';
+            link.style.borderBottomColor = '';
+          });
+          const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+          if (activeLink) {
+            activeLink.style.color = 'var(--gold)';
+            activeLink.style.borderBottomColor = 'var(--gold)';
+          }
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sectionEls.forEach(el => navObserver.observe(el));
+  </script>
+</body>
+</html>
